@@ -1,7 +1,7 @@
 import { ArrowRight, BookOpen, BriefcaseBusiness, Target } from 'lucide-react';
 import Link from 'next/link';
 import CtaBanner from '@/components/site/CtaBanner';
-import { ArtworkPlaceholder, Breadcrumb, ReviewNotice } from '@/components/site/Sections';
+import { Breadcrumb, HeroArtwork, ReviewNotice } from '@/components/site/Sections';
 
 export default function AboutPage() {
   return (
@@ -14,7 +14,11 @@ export default function AboutPage() {
             <p className="mt-6 max-w-xl text-lg leading-8 text-white/85">A practical learning space for people who want to learn, build and grow in technology.</p>
             <Link href="/get-started" className="button-primary mt-8">Get Started <ArrowRight size={20} /></Link>
           </div>
-          <ArtworkPlaceholder label="About page artwork placeholder — for review" />
+          <HeroArtwork
+            src="/images/heroes/about.png"
+            alt="Computer displaying code beside books and plants"
+            className="aspect-[1.2] max-h-[360px] min-h-[230px] lg:aspect-auto lg:min-h-[340px]"
+          />
         </div>
       </section>
       <section className="container-wide section-space">

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Check, Code2, FileCheck2, Laptop, Layers3, ShieldCheck } from 'lucide-react';
 import CtaBanner from './CtaBanner';
 
@@ -19,14 +20,29 @@ export function Breadcrumb({ current }: { current: string }) {
   );
 }
 
-export function ArtworkPlaceholder({ label = 'Artwork placeholder — for review' }: { label?: string }) {
+export function HeroArtwork({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+}) {
   return (
-    <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#22151b] sm:min-h-[340px]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_35%,rgba(227,34,43,0.8),transparent_36%),linear-gradient(135deg,#141117_15%,#4b111b_100%)]" />
-      <div className="absolute bottom-0 right-10 h-28 w-40 rounded-t-[50%] border-t border-white/10 bg-black/30 blur-sm sm:right-16 sm:h-40 sm:w-56" />
-      <div className="relative max-w-[230px] rounded-lg border border-dashed border-white/40 bg-black/25 px-5 py-4 text-center text-xs font-medium leading-5 text-white/80 backdrop-blur-sm">
-        {label}
-      </div>
+    <div className={`relative w-full overflow-hidden ${className}`}>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        preload
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        className="object-cover"
+        style={{
+          maskImage: 'linear-gradient(to right, transparent, black 14%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 14%)',
+        }}
+      />
     </div>
   );
 }
@@ -47,6 +63,8 @@ export function ProgramHero({
   description,
   action,
   href,
+  artworkSrc,
+  artworkAlt,
   type = 'course',
 }: {
   breadcrumb: string;
@@ -54,6 +72,8 @@ export function ProgramHero({
   description: string;
   action: string;
   href: string;
+  artworkSrc: string;
+  artworkAlt: string;
   type?: 'course' | 'project';
 }) {
   return (
@@ -68,7 +88,11 @@ export function ProgramHero({
             {action} <ArrowRight size={20} />
           </Link>
         </div>
-        <ArtworkPlaceholder label={`${breadcrumb} artwork placeholder — for review`} />
+        <HeroArtwork
+          src={artworkSrc}
+          alt={artworkAlt}
+          className="aspect-[1.2] max-h-[360px] min-h-[230px] lg:aspect-auto lg:min-h-[340px]"
+        />
       </div>
     </section>
   );
@@ -212,7 +236,7 @@ export function WhyChoose() {
     <section className="container-wide pb-14 sm:pb-20">
       <div className="rounded-2xl bg-brand-pink px-5 py-8 sm:px-8">
         <h2 className="text-center text-2xl font-bold sm:text-[27px]">Why Choose Arc Pair Academy?</h2>
-        <div className="mt-7 grid grid-cols-2 divide-x divide-brand-red/20 sm:grid-cols-5">
+        <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-5 sm:gap-x-0 sm:divide-x sm:divide-brand-red/20">
           {items.map(({ icon: Icon, title }) => (
             <div key={title} className="flex flex-col items-center gap-3 px-3 py-3 text-center last:col-span-2 sm:last:col-span-1">
               <Icon className="text-brand-red" size={30} strokeWidth={1.8} />

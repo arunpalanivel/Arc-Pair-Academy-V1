@@ -24,6 +24,8 @@ export default function CoursesPage() {
         description="Learn in-demand technologies with a structured, practical and beginner-friendly approach."
         action="Explore Courses"
         href="#course-options"
+        artworkSrc="/images/heroes/courses.png"
+        artworkAlt="Computer displaying code beside books and plants"
       />
       <FeatureGrid title="Popular Courses" features={courseHighlights} />
       <ProgramOptionGrid id="course-options" title="Explore Courses" program="course" options={courseOptions} />

@@ -25,6 +25,8 @@ export default function InternshipsPage() {
         description="A 30-day online internship program with hands-on learning, practical assignments and real-time project exposure."
         action="Explore Internships"
         href="#internship-options"
+        artworkSrc="/images/heroes/internships.png"
+        artworkAlt="Laptop displaying code beside a desk plant"
       />
       <FeatureGrid title="What You'll Get" features={features} />
       <ProgramOptionGrid id="internship-options" title="Explore Internships" program="internship" options={internshipOptions} />

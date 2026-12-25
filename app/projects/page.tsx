@@ -18,6 +18,8 @@ export default function ProjectsPage() {
         description="End-to-end project support for academic requirements with implementation, research paper and documentation."
         action="Contact Us"
         href="/contact?type=project"
+        artworkSrc="/images/heroes/projects.png"
+        artworkAlt="Laptop displaying a project rocket beside books and a plant"
         type="project"
       />
       <FeatureGrid title="What's Included" features={features} />

@@ -3,7 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { ArrowRight, FileText, Keyboard, ShieldCheck } from 'lucide-react';
 import CtaBanner from '@/components/site/CtaBanner';
-import { ArtworkPlaceholder, Breadcrumb } from '@/components/site/Sections';
+import { Breadcrumb, HeroArtwork } from '@/components/site/Sections';
 
 export default function VerifyPage() {
   const [certificateId, setCertificateId] = useState('');
@@ -24,7 +24,11 @@ export default function VerifyPage() {
               <h1 className="text-4xl font-bold sm:text-5xl lg:text-[52px]">Verify Certificate</h1>
               <p className="mt-5 max-w-xl text-lg leading-7 text-white/85">Verify the authenticity of any certificate issued by Arc Pair Academy.</p>
             </div>
-            <div className="hidden lg:block"><ArtworkPlaceholder label="Certificate artwork placeholder — for review" /></div>
+            <HeroArtwork
+              src="/images/heroes/verify-certificate.png"
+              alt="Certificate shield illustration"
+              className="hidden aspect-[1.7] max-h-[260px] min-h-[170px] lg:block"
+            />
           </div>
           <form onSubmit={handleSubmit} className="relative z-10 mt-9 rounded-2xl bg-white p-6 text-brand-dark shadow-[0_10px_30px_rgba(0,0,0,0.2)] sm:p-10">
             <label htmlFor="certificate-id" className="text-base font-semibold">Enter Certificate ID</label>
