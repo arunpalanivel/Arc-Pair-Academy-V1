@@ -13,6 +13,7 @@ const navItems = [
   { label: 'Projects', href: '/projects' },
   { label: 'Verify Certificate', href: '/verify' },
   { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 function BrandMark() {
